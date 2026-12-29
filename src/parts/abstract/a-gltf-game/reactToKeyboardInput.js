@@ -1,0 +1,85 @@
+if (HotKeys.pressed.has("Escape")) {
+
+ thisGLTFGame.pauseAsync()
+ return
+}
+
+/** A normalized vector representing the player's movement direction and speed, expressed in displacement per second. */
+const velocity = (() => {
+ const sensitivity = thisGLTFGame["settings.json"].keyboardSensitivity
+ const facingVector = thisGLTFGame.camera.model
+ const acceleration = 850
+ const maxTurnSpeed = 250
+
+ // For non-accelerating arrow key turning.
+ // if (HotKeys.pressed.has("ArrowRight")) facingVector.y += sensitivity
+ // if (HotKeys.pressed.has("ArrowLeft")) facingVector.y -= sensitivity
+
+ const horizontalInput = HotKeys.pressed.has("ArrowRight") ? 1 : (HotKeys.pressed.has("ArrowLeft") ? -1 : 0)
+
+ // 2. Accelerate or Decelerate
+ if (horizontalInput != 0) {
+
+  if (Math.sign(horizontalInput) !== Math.sign(thisGLTFGame.currentTurnSpeed))
+   thisGLTFGame.currentTurnSpeed = 0
+
+  thisGLTFGame.currentTurnSpeed += horizontalInput * acceleration * Client.deltaTime / 1000
+  thisGLTFGame.currentTurnSpeed = Math.max(Math.min(thisGLTFGame.currentTurnSpeed, maxTurnSpeed), -maxTurnSpeed)
+ } else {
+  thisGLTFGame.currentTurnSpeed = 0
+ }
+
+ if (HotKeys.pressed.has("ArrowUp")) facingVector.x -= sensitivity
+ if (HotKeys.pressed.has("ArrowDown")) facingVector.x += sensitivity
+
+ facingVector.y += thisGLTFGame.currentTurnSpeed * Client.deltaTime / 1000
+
+ thisGLTFGame.camera.model = facingVector
+
+ const yaw = -facingVector.y * Math.PI / 180
+
+ // The keyboard might be controlling the player character.
+ const WASDVector = Vector.xyz()
+ if (HotKeys.pressed.has("KeyA")) WASDVector.x -= 1
+ if (HotKeys.pressed.has("KeyD")) WASDVector.x += 1
+ if (HotKeys.pressed.has("KeyW")) WASDVector.z -= 1
+ if (HotKeys.pressed.has("KeyS")) WASDVector.z += 1
+
+ const controlVector = Vector.normalize(Vector.xyz(
+  WASDVector.x * Math.cos(yaw) + WASDVector.z * Math.sin(yaw),
+  0,
+  -WASDVector.x * Math.sin(yaw) + WASDVector.z * Math.cos(yaw)
+ ))
+
+ const isSprinting = HotKeys.pressed.has("ShiftLeft") || HotKeys.pressed.has("ShiftRight")
+ const isCrouching = HotKeys.pressed.has("KeyC")
+
+ return Vector.multiply(controlVector, thisGLTFGame["settings.json"].walkingSpeed * (isSprinting ? thisGLTFGame["settings.json"].sprintingSpeedFactor : 1) * (isCrouching ? thisGLTFGame["settings.json"].crouchingSpeedFactor : 1))
+})()
+
+const adjustedSpeed = Vector.magnitude(velocity)
+
+if (adjustedSpeed === 0) {
+ // Nothing is happening.
+ return
+}
+
+
+// Cast a ray to determine where the player should go given their current velocity.
+const { hit, triIndex, point, velocity: outputVelocity } = thisGLTFGame.levels.arm.castRay(velocity, Client.deltaTime / 1000, true)
+
+// if (!hit) {
+//  const distance = Vector.magnitude(Vector.subtract(thisGLTFGame.levels.arm.position, point))
+// }
+
+// Distribute the runtime state.
+thisGLTFGame.levels.arm.position.x = point.x
+thisGLTFGame.levels.arm.position.y = point.y
+thisGLTFGame.levels.arm.position.z = point.z
+thisGLTFGame.levels.arm.triIndex = triIndex
+
+// Move the world to the tri and point provided by the ray cast results.
+const triData = thisGLTFGame.levels.arm.triTable[triIndex]
+const row = triData.rows[Math.floor(point.z) - triData.zRange.min]
+const newRID = triData.offset + row.offset + BigInt(Math.floor(point.x) - row.xyRange.min.x)
+thisGLTFGame.levels.arm.ensureRID(newRID, true)

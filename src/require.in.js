@@ -1,0 +1,1 @@
+INPUT, BASE, BOOT = true

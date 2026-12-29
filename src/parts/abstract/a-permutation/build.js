@@ -1,0 +1,57 @@
+// Memoize the permutation data.
+const instanceOffsets = [0n]
+const instanceBitDepths = [0n, 0n]
+const permutationSizes = [1n]
+const payloadCardinality = 2000n ** 4n
+const payloadSizes = [1n]
+const superset = thisPermutation.importSuperset()
+const supersetSize = BigInt(superset.length)
+const maxInstanceCount = supersetSize
+
+let cardinality = 1n
+
+for (let subsetSize = 1n, permutationSize = 1n, payloadSize = 1n; subsetSize <= supersetSize; subsetSize++) {
+
+ if (subsetSize > maxInstanceCount)
+  continue
+
+ // Increase the permutation size based on subset size.
+ permutationSize *= supersetSize - subsetSize + 1n
+
+ // Increase the payload size.
+ payloadSize *= payloadCardinality
+ permutationSizes[subsetSize] = permutationSize
+ payloadSizes[subsetSize] = payloadSize
+ instanceOffsets[subsetSize] = cardinality
+
+ cardinality +=
+  permutationSize
+  * payloadSize
+
+ // Enable O(1) recovery of subsetSize later.
+ const bitDepth = cardinality.toString(2).length
+ while (bitDepth > instanceBitDepths.length)
+  instanceBitDepths.push(subsetSize - 1n)
+ instanceBitDepths[bitDepth] = subsetSize
+}
+
+define(thisPermutation, {
+ instanceOffsets: { value: instanceOffsets },
+ instanceBitDepths: { value: instanceBitDepths },
+ permutationSizes: { value: permutationSizes },
+ payloadCardinality: { value: payloadCardinality },
+ payloadSizes: { value: payloadSizes },
+ superset: { value: superset },
+ supersetSize: { value: supersetSize },
+ maxInstanceCount: { value: maxInstanceCount },
+
+ cardinality: { value: cardinality },
+
+ cachedPermutationRID: { value: null, writable: true },
+ viewedPermutationRID: { value: null, writable: true },
+
+ payloadRID: { value: null, writable: true },
+
+ instances: { value: [] },
+ viewedInstances: { value: null, writable: true },
+})

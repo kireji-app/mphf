@@ -1,0 +1,1 @@
+return encoder.encode(_.artifact).length

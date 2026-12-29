@@ -1,0 +1,1 @@
+return `<button title="${INSTANCE.domain.title}" class="task${INSTANCE.domain === _.openTask ? " pressed" : ""}" ${Windows.pointAttr("point", INSTANCE_INDEX)} tabIndex=0 data-hostname="${INSTANCE.domain.hostname}"><img src="${INSTANCE.domain.placeholderImage("domain.png")}"/><span class="title">${INSTANCE.domain.title}</span></button>`

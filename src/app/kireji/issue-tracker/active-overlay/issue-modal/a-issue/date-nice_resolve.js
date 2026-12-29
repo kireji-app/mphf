@@ -1,0 +1,1 @@
+return new Date(thisKirejiIssue.label * 1000).toLocaleString("en-US", { dateStyle: "medium" })

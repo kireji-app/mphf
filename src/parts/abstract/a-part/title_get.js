@@ -1,0 +1,1 @@
+return Object.hasOwn(thisDomain, "prototypeTitle") ? thisDomain.prototypeTitle : undefined

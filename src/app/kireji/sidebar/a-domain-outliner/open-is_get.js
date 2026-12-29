@@ -1,0 +1,1 @@
+return KirejiToolBar.arm.label === thisOutliner.label && KirejiSidebar.open.model && thisDomain.parent.isOpen

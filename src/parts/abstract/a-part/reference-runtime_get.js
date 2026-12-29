@@ -1,0 +1,1 @@
+return thisDomain.parent.runtimeReference + (thisDomain.label.includes("-") || !isNaN(thisDomain.label[0]) ? `['${thisDomain.label}']` : "." + thisDomain.label)

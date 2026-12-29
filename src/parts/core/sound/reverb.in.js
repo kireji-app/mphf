@@ -1,0 +1,1 @@
+DURATION = 3.5, DECAY = 2.0, GAIN = 0.44

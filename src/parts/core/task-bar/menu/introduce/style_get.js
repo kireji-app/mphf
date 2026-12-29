@@ -1,0 +1,1 @@
+return "--menu-tween:" + (Number(thisDomain.rid) / Number(thisDomain.cardinality))

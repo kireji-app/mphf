@@ -1,0 +1,3 @@
+This boolean setting determines how the ecosystem should behave when it detects a newer service worker.
+
+When enabled, all user data will be erased from the ecosystem when the patch is installed. Because it can unexpectedly factory reset the ecosystem, enabling it is not reccomended but it can be useful during local developer testing.

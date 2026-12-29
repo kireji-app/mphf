@@ -1,0 +1,1 @@
+thisScroller.rid &&= 0n

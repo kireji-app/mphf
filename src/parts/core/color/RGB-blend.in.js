@@ -1,0 +1,1 @@
+COLOR_A, COLOR_B, MODE="screen"

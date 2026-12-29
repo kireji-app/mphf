@@ -1,0 +1,1 @@
+This is a simple domain which assigns its label to the body as a class when its view is added and removes it when it is removed. It also looks for an on-screen control corresponding to the mode and updates its state.

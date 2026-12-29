@@ -1,0 +1,7 @@
+{
+ "walkingSpeed": 142,
+ "mouseSensitivity": 0.5,
+ "keyboardSensitivity": 1.2,
+ "sprintingSpeedFactor": 1.7,
+ "crouchingSpeedFactor": 0.625
+}

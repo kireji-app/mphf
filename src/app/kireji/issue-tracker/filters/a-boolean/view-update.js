@@ -1,0 +1,1 @@
+Q(`#issue-tracker_kireji_app .toggle-control.${thisBoolean.label}`).setAttribute("data-state", thisBoolean.model ? "enabled" : "disabled")

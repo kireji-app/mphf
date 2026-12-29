@@ -1,0 +1,13 @@
+const gate = Promise.withResolvers()
+
+const promiseArray = []
+
+for (const facet of Core) {
+ // TODO: allow second-level derived facets.
+ if (facet.prototype === Abstract.aFacet) {
+  facet.install(gate)
+  promiseArray.push(facet.promise)
+ }
+}
+
+gate.resolve(promiseArray)

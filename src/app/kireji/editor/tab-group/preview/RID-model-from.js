@@ -1,0 +1,1 @@
+throw __error(`dependent model requested without context`)

@@ -1,0 +1,1 @@
+DEPTH = 0, EQUATION_TYPE = "none", LABELS = false, PARENTHESIZE = false, WRAP_IN_MATH_TAG = true

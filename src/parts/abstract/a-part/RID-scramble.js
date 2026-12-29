@@ -1,0 +1,1 @@
+return thisDomain.ensureRID(RID.random(thisDomain.cardinality))

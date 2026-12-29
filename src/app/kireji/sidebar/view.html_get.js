@@ -1,0 +1,1 @@
+return KirejiSidebar["header.html"] + KirejiSidebar.view["domain.html"]

@@ -1,55 +1,64 @@
 {
- "name": "mphf",
- "version": "0.1.11",
- "description": "Hash and unhash structured model data with no collisions, duplicates or gaps using minimal perfect hash functions. Currently in alpha. Expect breaking changes for version 0. Use with caution!",
- "type": "module",
- "main": "./index.js",
- "scripts": {
-  "test": "node test"
+ "name": "kireji",
+ "version": "0.21.0",
+ "description": "A web framework for stateful, entropy-perfect, multi-origin web apps. Currently in alpha. Expect breaking changes for version 0. Use with caution!",
+ "files": [
+  "bin/",
+  "lib/",
+  "src/",
+  "kireji.js",
+  "README.md",
+  "type.d.ts",
+  "LICENSE.md",
+  "kireji.json",
+  "package.json",
+  "jsconfig.json",
+  "schema.kireji.json"
+ ],
+ "type": "commonjs",
+ "bin": {
+  "kireji": "./kireji.js"
  },
  "repository": {
   "type": "git",
-  "url": "git+https://github.com/EJAugust/mphf.git"
+  "url": "git+https://github.com/kireji-app/kireji.git"
  },
  "keywords": [
-  "minimal-perfect-hash-function",
-  "minimal",
-  "perfect",
-  "hash",
-  "function",
-  "state",
-  "model",
-  "hashing",
-  "url",
-  "encoding",
-  "decoding",
-  "tuple",
-  "choice",
-  "sum-type",
-  "product-type",
-  "disjoint-union",
-  "cartesian-product",
-  "structured-data",
-  "url-state",
-  "algebraic-data-types",
-  "radix",
-  "bitpacking",
-  "bigint"
+  "minimal-perfect-hash",
+  "MPHF",
+  "hash-function",
+  "collision-free",
+  "data-compression",
+  "state-encoding",
+  "hash-based-model",
+  "MVC",
+  "reactive-framework",
+  "modular-components",
+  "deep-linking",
+  "state-complete",
+  "peer-to-peer",
+  "DNS-namespacing",
+  "web-framework",
+  "entropy-perfect",
+  "lego-brick-architecture",
+  "save-states",
+  "session-bookmarking"
  ],
  "author": "Eric Augustinowicz",
  "license": "MIT",
  "bugs": {
-  "url": "https://github.com/EJAugust/mphf/issues"
+  "url": "https://github.com/kireji-app/kireji/issues"
  },
- "homepage": "https://github.com/EJAugust/mphf#readme",
- "types": "index.d.ts",
  "exports": {
   ".": {
-   "types": "./index.d.ts",
-   "default": "./index.js"
-  },
-  "./package.json": "./package.json",
-  "./LICENSE.md": "./LICENSE.md",
-  "./README.md": "./README.md"
+   "types": "./src/type.d.ts",
+   "default": "./kireji.js"
+  }
+ },
+ "homepage": "https://github.com/kireji-app/kireji#readme",
+ "devDependencies": {
+  "@types/node": "^26.4.0",
+  "@webgpu/types": "^0.1.72",
+  "json-schema-typed": "^8.0.2"
  }
 }

@@ -1,0 +1,1 @@
+return thisArrangement.arrayToRID(MODEL.map(model => thisArrangement.modelToSubjectIndex(model)))

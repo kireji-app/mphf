@@ -1,0 +1,313 @@
+#tab-group {
+ position: absolute;
+ z-index: 10;
+ top: 0;
+ right: 0;
+ left: 0;
+ height: var(--item-group-height);
+ margin: 0;
+ font-weight: 300;
+ background-color: var(--bg-mode-er);
+ line-height: var(--item-line-height);
+ font-size: calc(var(--item-line-height) * 2 / 3);
+ white-space: pre;
+ text-overflow: ellipsis;
+ padding: 0;
+ display: flex;
+ flex-wrap: nowrap;
+ flex-direction: row;
+ overflow: hidden;
+ overflow-x: auto;
+ scrollbar-width: none;
+ overscroll-behavior: none;
+}
+
+#tab-group::-webkit-scrollbar {
+ display: none;
+}
+
+#tab-group>svg {
+ height: var(--item-line-height);
+ width: var(--item-line-height);
+ stroke: var(--fg-mode-er);
+ margin: 0;
+ fill: none;
+ border: none;
+ cursor: pointer;
+ outline: none;
+}
+
+#tab-group>svg:hover {
+ stroke: var(--fg-mode);
+ background-color: var(--bg-fade-2);
+}
+
+#tab-group:empty {
+ display: none;
+}
+
+item- {
+ height: fit-content;
+ white-space: pre;
+ text-overflow: ellipsis;
+ display: flex;
+ flex-direction: row;
+ flex-wrap: nowrap;
+ gap: calc(var(--spacing) / 3);
+ height: var(--item-group-height);
+ position: relative;
+ background-color: transparent;
+ color: var(--fg);
+ flex: 0 0 fit-content;
+ line-height: var(--item-line-height);
+}
+
+item- img {
+ height: var(--item-icon-size);
+ margin: calc((var(--item-group-height) - var(--item-icon-size)) / 2) 0;
+}
+
+item- .item-button {
+ font-size: var(--default-font-size);
+ font-weight: 400;
+ height: unset;
+ padding-left: calc(var(--spacing) / 1.5);
+ padding-right: var(--item-group-height);
+ display: flex;
+ flex-direction: row;
+ flex-wrap: nowrap;
+ gap: calc(var(--spacing) / 3);
+}
+
+item- .remove-item {
+ position: absolute;
+ text-align: center;
+ font-size: var(--default-font-size);
+}
+
+item-[data-drop-target]::before {
+ pointer-events: none;
+ content: "";
+ position: absolute;
+ width: 2px;
+ background-color: white;
+ height: 100%;
+ top: 0;
+ z-index: 999;
+}
+
+item-[data-drag-preview] {
+ width: min-content;
+ pointer-events: none;
+ position: fixed;
+}
+
+item-[data-drag-preview] .item-button {
+ padding-right: calc(var(--spacing) / 1.5);
+}
+
+item-[data-drag-preview] .remove-item {
+ display: none;
+}
+
+item-[data-drop-target="after"]::before {
+ right: -1px;
+}
+
+item-[data-drop-target="before"]::before {
+ left: -1px;
+}
+
+item-[data-preview]>.item-button {
+ font-style: italic;
+}
+
+body.modern & item- button:hover {
+ color: var(--fg);
+}
+
+body.modern & item- .remove-item {
+ border-radius: 50%;
+ right: calc((var(--item-group-height) - var(--item-line-height)) / 2);
+ top: calc((var(--item-group-height) - var(--item-line-height)) / 2);
+ width: var(--item-line-height);
+ height: var(--item-line-height);
+}
+
+body.modern & item- .remove-item:hover {
+ background-color: var(--bg-light-er);
+}
+
+body.modern & item-[data-active] .remove-item:hover {
+ background-color: var(--bg-light-est);
+}
+
+body.modern & #tab-group {
+ box-shadow:
+  inset 0 -2px 0 -1px var(--bg-un-mode),
+  inset -2px 0 0 -1px var(--bg-un-mode);
+}
+
+body.dark.modern & item-:not([data-active]):hover {
+ background-color: var(--bg-mode);
+}
+
+body.dark.modern & item-[data-active] {
+ background-color: var(--bg-mode);
+}
+
+body.light.modern & item-:is([data-active], :not([data-active]):hover) {
+ background-color: var(--bg-light-est);
+}
+
+body.modern & item- {
+ box-shadow:
+  inset 0 -2px 0 -1px var(--bg-un-mode),
+  inset -2px 0 0 -1px var(--bg-un-mode);
+}
+
+body.modern & item-[data-active] {
+ box-shadow:
+  inset 0 3px 0 -1px var(--accent),
+  inset -2px 0 0 -1px var(--bg-un-mode);
+}
+
+body.modern & item-[data-drag-preview] {
+ box-shadow: inset 0 0 0 1px var(--bg-un-mode);
+ background-color: var(--bg-light-est);
+}
+
+body.modern & item- .item-button {
+ line-height: var(--item-group-height);
+}
+
+body.modern & item- .item-path {
+ font-size: calc(var(--item-line-height) * 1 / 2);
+ font-weight: 200;
+ display: inline-block;
+}
+
+body.nostalgic & #tab-group {
+ height: calc(4px + var(--item-group-height));
+ background: transparent;
+ padding: 0 2px;
+ top: -8px;
+ left: 0;
+ right: 0;
+}
+
+body.nostalgic & item- .remove-item {
+ right: 4px;
+ top: 3px;
+ width: calc(var(--item-group-height) - 5px);
+ height: calc(var(--item-group-height) - 5px);
+ line-height: calc(var(--item-group-height) - 5px);
+}
+
+body.nostalgic & item- .remove-item:hover {
+ box-shadow: var(--outset);
+}
+
+body.nostalgic & item- .remove-item.down {
+ box-shadow: var(--deep-inset);
+}
+
+body.nostalgic & item-[data-active] .remove-item {
+ right: 6px;
+ top: 5px;
+}
+
+body.nostalgic & item-[data-active] {
+ height: calc(var(--item-group-height) + 4px);
+ border-bottom-right-radius: 3px;
+ border-bottom-left-radius: 3px;
+ margin-left: -2px;
+ margin-right: -2px;
+ z-index: 2;
+}
+
+/*body.nostalgic & item- .item-path {
+ display: none;
+}*/
+
+body.nostalgic & item-:not([data-active]) {
+ height: var(--item-group-height);
+ position: relative;
+ top: 2px;
+}
+
+body.nostalgic & item-[data-active] .item-button {
+ height: calc(var(--item-group-height) + 4px);
+ padding-top: 2px;
+ padding-right: calc(var(--item-group-height) + 10px);
+ padding-left: calc(var(--spacing) / 1.5 + 2px);
+}
+
+body.nostalgic & item- .item-button {
+ padding-right: calc(var(--item-group-height) + 8px);
+ border-top-left-radius: 2px;
+ border-top-right-radius: 2px;
+ background-color: var(--bg);
+ line-height: var(--item-group-height);
+ box-shadow:
+  inset -2px 0 0 -1px black,
+  inset 1px 1px 0 0 var(--bg-light-est),
+  inset -3px 0 0 -1px var(--bg-dark);
+}
+
+body.dark.nostalgic & item- .item-button {
+ box-shadow:
+  inset -2px 0 0 -1px black,
+  inset 1px 1px 0 0 var(--bg-light-er),
+  inset -3px 0 0 -1px var(--bg-dark);
+}
+
+body.nostalgic & item- button:focus::after {
+ border: 1px dotted white;
+ mix-blend-mode: difference;
+ content: "";
+ position: absolute;
+ pointer-events: none;
+ --inset: 2px;
+ left: var(--inset);
+ right: var(--inset);
+ top: var(--inset);
+ bottom: var(--inset);
+}
+
+body.nostalgic & item- .item-button:focus::after {
+ right: calc(var(--item-group-height) + var(--inset));
+}
+
+body.nostalgic & item-[data-active] .item-button:focus::after {
+ --inset: 4px;
+}
+
+body.nostalgic>item-[data-drag-preview] .item-button {
+ box-shadow: inset 0 0 0 1px black;
+}
+
+body.nostalgic & item-[data-drop-target]::before {
+ background: var(--bg-checker), var(--bg-dark-est);
+ width: 4px;
+}
+
+body.nostalgic & item-[data-drop-target="after"]::before {
+ right: -2px;
+}
+
+body.nostalgic & item-[data-drop-target="before"]::before {
+ left: -2px;
+}
+
+body.nostalgic & item-[data-active][data-drop-target="after"]::before {
+ right: 0;
+ top: 2px;
+ bottom: 2px;
+}
+
+body.nostalgic & item-[data-active][data-drop-target="before"]::before {
+ left: 0;
+ top: 2px;
+ bottom: 2px;
+}

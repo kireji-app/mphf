@@ -1,0 +1,1 @@
+This domain defines the structure for a set of mutually exclusive state spaces. Its state space is the disjoint union of its subcontroller spaces so its cardinality is the sum of its subcontroller cardinalities.

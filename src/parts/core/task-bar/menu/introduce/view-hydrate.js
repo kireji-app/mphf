@@ -1,0 +1,1 @@
+thisMenuClip.initiatePlayback()

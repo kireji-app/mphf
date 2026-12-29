@@ -1,0 +1,1 @@
+return thisDomain.cardinality - 1n

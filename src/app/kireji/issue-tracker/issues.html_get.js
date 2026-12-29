@@ -1,0 +1,1 @@
+return KirejiIssueFilters.apply(KirejiIssueModal).map(issue => issue["card.html"]).join("\n  ")

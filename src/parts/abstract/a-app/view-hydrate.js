@@ -1,0 +1,1 @@
+thisApp.container = Q(`#${thisApp.hostname.replaceAll(".", "_")}`)

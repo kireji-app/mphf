@@ -1,0 +1,1 @@
+return `<h2 id=sidebar-view-header>${KirejiSidebar.view.title}</h2>`

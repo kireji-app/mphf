@@ -1,0 +1,1 @@
+history.pushState(null, null, location.origin + RID.toPath(_.rid))

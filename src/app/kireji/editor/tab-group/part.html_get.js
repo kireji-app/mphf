@@ -1,0 +1,1 @@
+return `<section id=tab-group>${thisTabGroup.enabledItems.map(item => item["domain.html"]).join("")}</section>`

@@ -1,0 +1,1 @@
+return thisTabGroup[thisTabGroup.preview.model] ?? null

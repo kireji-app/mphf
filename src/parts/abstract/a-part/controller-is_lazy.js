@@ -1,0 +1,1 @@
+return !thisPart.label.startsWith("a-") && (thisPart === _ || thisPart.parent.isController)

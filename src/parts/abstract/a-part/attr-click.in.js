@@ -1,0 +1,1 @@
+ACTION_NAME = 'onclick', ...ARGS

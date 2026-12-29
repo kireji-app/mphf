@@ -1,0 +1,1 @@
+return Number(thisScroller.rid) / Number(thisScroller.maxRID)

@@ -1,0 +1,1 @@
+return Object.keys(thisDomain).filter(propertyKey => typeof thisDomain[propertyKey] === "object" && !propertyKey.includes(".") && !Array.isArray(thisDomain[propertyKey]))

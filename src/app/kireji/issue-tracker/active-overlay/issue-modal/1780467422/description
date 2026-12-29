@@ -1,0 +1,3 @@
+Storing the issues as individual domains is convenient because the parent domain is a match. However, over time, the number of issues may become too large. Every issue bloats the state space of the Kireji editor because the issue domain and all of its independent subparts can be examined separately in the editor.
+
+Implement merging between the project issue table and the framework issue table. 

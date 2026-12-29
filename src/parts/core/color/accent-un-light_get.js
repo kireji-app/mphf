@@ -1,0 +1,1 @@
+return "#" + Color.blendHex(Color.unAccent.slice(1), "1f1f1f", "screen")

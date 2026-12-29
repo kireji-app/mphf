@@ -1,0 +1,1 @@
+return thisArrangement.modelFromContext(thisArrangement.rid, thisArrangement.context)

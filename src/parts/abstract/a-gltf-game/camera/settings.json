@@ -1,0 +1,15 @@
+{
+ "far": null,
+ "fov": 50,
+ "near": 1,
+ "scope": 3,
+ "height": 62,
+ "enableMSAA": true,
+ "pixelRatio": 0.5,
+ "smoothCanvas": true,
+ "fovDampening": 14,
+ "sprintingFOVFactor": 1.375,
+ "crouchingFOVFactor": 0.875,
+ "heightDampening": 7,
+ "crouchingHeightFactor": 0.6
+}

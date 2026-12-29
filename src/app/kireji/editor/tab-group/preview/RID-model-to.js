@@ -1,0 +1,1 @@
+throw __error(`dependent rid requested without context`)

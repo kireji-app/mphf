@@ -1,0 +1,35 @@
+const {
+ order: { by, descending },
+ priority,
+ status
+} = KirejiIssueFilters.model
+
+const sortingPropertyKey = by === "date" ? "label" : by
+
+return ISSUES
+ .filter(issue => status[issue.status] && priority[issue.priority.toLowerCase()])
+ .sort(({ [sortingPropertyKey]: a }, { [sortingPropertyKey]: b }) => {
+
+  /** @type {IMix<IKirejiIssueFilters, IBoolean<IPartAny>>} */
+  const filterDomain = KirejiIssueFilters[by]
+
+  if (Array.isArray(filterDomain?.["order.json"])) {
+   // If there is a custom order defined, just use that.
+   a = filterDomain["order.json"].indexOf(a)
+   b = filterDomain["order.json"].indexOf(b)
+  } else if (by === 'date') {
+   a = parseInt(a, 10)
+   b = parseInt(b, 10)
+  } else if (by === "title") {
+   a = a.toLowerCase()
+   b = b.toLowerCase()
+  }
+
+  if (a < b)
+   return descending ? 1 : -1
+
+  if (a > b)
+   return descending ? -1 : 1
+
+  return 0
+ })

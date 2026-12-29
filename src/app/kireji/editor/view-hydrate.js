@@ -1,0 +1,5 @@
+thisKirejiEditor.updateEditorView(thisKirejiEditor)
+thisKirejiEditor.tabGroup.active.attach("add", thisKirejiEditor, "updateEditorView")
+thisKirejiEditor.tabGroup.active.attach("update", thisKirejiEditor, "updateEditorView")
+thisKirejiEditor.tabGroup.active.attach("remove", thisKirejiEditor, "updateEditorView")
+thisKirejiEditor.tabGroup.arrangement.attach("update", thisKirejiEditor, "updateEditorView")

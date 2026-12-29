@@ -1,0 +1,1 @@
+AddressBar.update()

@@ -1,0 +1,6 @@
+/* SITE */
+ Dev Tools: Kireji (https://github.com/kireji-app/kireji)
+
+/* NOTE: This is a placeholder.
+
+   Replace this file by adding `/src/parts/core/server/humans.txt` to your project. */

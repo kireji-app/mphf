@@ -1,0 +1,1 @@
+`This domain represents the complete ${projectName} ecosystem including behavior and multimedia resources.`

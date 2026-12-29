@@ -1,0 +1,1 @@
+debug('remove ' + INSTANCE.domain.hostname + ' from windows views')

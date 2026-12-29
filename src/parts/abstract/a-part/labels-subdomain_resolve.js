@@ -1,0 +1,1 @@
+return Object.keys(thisPart).filter(label => isDomain(thisPart[label], label))

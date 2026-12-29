@@ -1,0 +1,1 @@
+return `<tray->${UsageStats["tray.html"]}${FPSStat["tray.html"]}${Tray.share["tray.html"]}${Tray.fullscreen["tray.html"]}${Clock["tray.html"]}</tray->`

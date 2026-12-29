@@ -1,0 +1,1 @@
+return thisDomain.parent?.indexOf(thisDomain) ?? -1

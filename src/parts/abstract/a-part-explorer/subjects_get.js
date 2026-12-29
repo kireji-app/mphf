@@ -1,0 +1,1 @@
+return thisDomainExplorer.subdomainLabels.map(label => thisDomainExplorer[label]).filter(domain => !domain.isClone)

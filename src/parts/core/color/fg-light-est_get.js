@@ -1,0 +1,1 @@
+return "#" + Color.blendHex(Color.fg.slice(1), "bfbfbf", "screen")

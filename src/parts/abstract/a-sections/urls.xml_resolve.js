@@ -1,0 +1,1 @@
+return thisSections.map(section => section["urls.xml"]).join("")

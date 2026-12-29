@@ -1,0 +1,60 @@
+tool-bar {
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: var(--tool-bar-width);
+ bottom: 0;
+ display: flex;
+ flex-flow: column;
+
+ >button {
+  width: var(--tool-bar-width);
+  height: var(--tool-bar-width);
+  display: block;
+  padding: calc((var(--tool-bar-width) - var(--item-icon-size)) / 2);
+  text-align: center;
+  font-size: var(--item-icon-size);
+  line-height: var(--item-icon-size);
+  position: relative;
+ }
+
+ body.modern & {
+  box-shadow:
+   inset -2px 0 0 -1px var(--bg-un-mode),
+   inset 2px 0 0 -1px var(--bg-un-mode);
+  background-color: var(--bg-mode-er);
+ }
+
+ body.nostalgic & {
+  top: 4px;
+  bottom: 6px;
+
+  >button {
+   box-shadow: var(--deep-outset);
+   background-color: var(--bg);
+
+   &:focus::after {
+    border: 1px dotted white;
+    mix-blend-mode: difference;
+    content: "";
+    position: absolute;
+    margin: 3px;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+   }
+  }
+ }
+}
+
+body.modern &:has(side-bar) tool-bar>button[data-active] {
+ box-shadow: inset -5px 0 0 -1px var(--accent);
+}
+
+body.nostalgic & tool-bar>button.down,
+body.nostalgic &:has(side-bar) tool-bar>button[data-active] {
+ box-shadow: var(--deep-inset);
+ background: var(--bg-checker), var(--bg-un-mode);
+}

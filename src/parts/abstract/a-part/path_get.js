@@ -1,0 +1,1 @@
+return thisDomain.parent.path + "/" + thisDomain.label

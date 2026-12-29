@@ -1,0 +1,1 @@
+return KirejiToolBar["domain.html"] + KirejiSidebar["domain.html"] + KirejiApp.editor["domain.html"]

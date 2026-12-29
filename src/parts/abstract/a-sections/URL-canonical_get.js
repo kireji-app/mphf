@@ -1,0 +1,1 @@
+return thisSections.arm.canonicalURL

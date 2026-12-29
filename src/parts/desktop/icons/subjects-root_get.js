@@ -1,0 +1,1 @@
+return config.publicHostnames.filter(hostname => hostname !== Desktop.hostname).map(hostname => partsByHostname[hostname])

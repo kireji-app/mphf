@@ -1,0 +1,1 @@
+return BigInt(`0x` + _.authorshipData).toString(2)

@@ -1,0 +1,1 @@
+This domain is the base type from which all other domains extend. It defines the default behavior of all domains, providing state management and event propagation.

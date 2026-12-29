@@ -1,0 +1,1 @@
+return `${AboutApp.offlineServerUsedPercent}% ${AboutApp.urlUsedPercent}%`

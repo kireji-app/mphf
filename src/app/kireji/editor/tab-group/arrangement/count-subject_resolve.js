@@ -1,0 +1,1 @@
+return BigInt(__parts.length)

@@ -1,0 +1,1 @@
+TYPED_ARRAY, USAGE = GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST

@@ -1,0 +1,79 @@
+await Promise.all([
+ ...PROMISE_ARRAY.filter(promise => promise !== Client.promise),
+ OfflineServer.takeControlAsync()
+])
+
+if (config.debug) {
+
+ // To debug FOUC.
+ if (config.haltHydration) {
+  warn('Intentionally blocked hydration.')
+  return
+ }
+
+ // To simulate slow loading time.
+ if (config.hangHydration > 0) {
+  warn(`Intentionally hanging the main thread for ${config.hangHydration} milliseconds.`)
+  const start = _.now
+  while (config.hangHydration - (_.now - start) > 0)
+   Math.sin(Math.random())
+ }
+}
+
+logScope(1, "Finalizing Hydration", log => {
+
+ log("Defining Client-Only Methods, Globals and Default Listeners")
+ Object.assign(globalThis, {
+  Q(...args) {
+   return document.querySelector(...args)
+  },
+  inRect(pointerEvent, boundingClientRect) {
+   return pointerEvent.clientX >= boundingClientRect.left
+    && pointerEvent.clientX <= boundingClientRect.right
+    && pointerEvent.clientY >= boundingClientRect.top
+    && pointerEvent.clientY <= boundingClientRect.bottom
+  },
+  addUndoPoint() {
+   AddressBar.addUndoPoint()
+  }
+ })
+
+ // Handle forward/back button navigation.
+ window.addEventListener("pageshow", pageTransitionEvent => {
+  log("Setting Initial State")
+  AddressBar.useRoute()
+
+  log("Activating Body")
+  document.body.classList.remove("unhydrated")
+
+  debug('remove these preview classes', document.querySelectorAll(`[class^="preview-"]`))
+ })
+ globalThis.addEventListener("popstate", () => {
+  log("Setting Initial State")
+  AddressBar.useRoute()
+
+  log("Activating Body")
+  document.body.classList.remove("unhydrated")
+
+  debug('remove these preview classes', document.querySelectorAll(`[class^="preview-"]`))
+ })
+
+ // Prevent normal click events to ensure the pointerdown event always takes precedence.
+ document.addEventListener("click", Client.blockClicks, { capture: true })
+
+ log("Setting Initial State")
+ // Propagate the initial state (matched to the snapshot exactly).
+ AddressBar.useRoute()
+
+ log("Activating Interaction")
+ // Enable HTML event listeners.
+ globalThis._ = _
+ // Disable pre-hydration presentation.
+ document.body.classList.remove("unhydrated")
+ // Switch to post-hydration state propagation.
+ Client.hydrated = true
+
+ log("Starting Engine Loop")
+ // One-frame lag to capture refresh-rate-specific initial timestamp.
+ requestAnimationFrame(now => Client.requestLoop(now))
+})

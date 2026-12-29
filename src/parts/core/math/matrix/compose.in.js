@@ -1,0 +1,1 @@
+TRANSLATION = [0, 0, 0], ROTATION = [0, 0, 0, 1], SCALE = [1, 1, 1]

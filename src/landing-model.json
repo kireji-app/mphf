@@ -1,0 +1,47 @@
+{
+ "app": {
+  "kireji": {
+   "issue-tracker": {
+    "active-overlay": "command-palette",
+    "filters": {
+     "order": {
+      "descending": true,
+      "by": "date"
+     },
+     "priority": {
+      "a": true,
+      "b": true,
+      "c": true
+     },
+     "status": {
+      "doing": true,
+      "done": false,
+      "to-do": true
+     }
+    },
+    "scroller": 0
+   },
+   "sidebar": {
+    "outliner-domains": {
+     "folder-mask": [
+      ""
+     ]
+    },
+    "outliner-types": {
+     "folder-mask": [
+      "a-part.abstract.parts"
+     ]
+    },
+    "width": "_"
+   },
+   "tool-bar": "outliner-domains"
+  }
+ },
+ "parts": {
+  "core": {
+   "color": "light",
+   "theme": "modern",
+   "reset-state": true
+  }
+ }
+}

@@ -1,0 +1,3 @@
+const includeDesktop = config.includeDesktop === "demo" || (config.debug && (config.includeDesktop === "full" || config.includeDesktop === "local-only"))
+
+return `<task-bar tabIndex=0>${Menu["domain.html"]}${includeDesktop ? Windows.instances.map((window, index) => Windows.renderTaskHTML(window, index)).join("") : ""}<flex-spacer></flex-spacer>${includeDesktop ? Tray["domain.html"] : ""}</task-bar>`

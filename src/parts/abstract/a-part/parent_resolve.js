@@ -1,0 +1,1 @@
+return _.require(thisPart.labels.slice(1))

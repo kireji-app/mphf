@@ -1,0 +1,1 @@
+TRI_INDEX, X, Z

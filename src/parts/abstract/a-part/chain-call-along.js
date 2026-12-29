@@ -1,0 +1,20 @@
+const actionOwners = []
+let actionOwner = thisDomain
+
+while (actionOwner) {
+
+ if (Object.hasOwn(actionOwner, ACTION_KEY) && typeof actionOwner[ACTION_KEY] === "function")
+  actionOwners[FROM_ROOT ? "unshift" : "push"](actionOwner)
+
+ actionOwner = actionOwner.prototype
+}
+
+// TODO: transition over to using part.basePart
+
+for (const owner of actionOwners) {
+
+ if (LOG_BEFORE_EACH)
+  log(3, `${ACTION_KEY} ${owner.hostname}`)
+
+ owner[ACTION_KEY].call(thisDomain, ...ARGS)
+}

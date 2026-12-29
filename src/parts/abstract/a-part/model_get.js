@@ -1,0 +1,1 @@
+return thisDomain.modelFromRID(thisDomain.rid)

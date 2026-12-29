@@ -1,0 +1,1 @@
+return thisDomain.subcontrollers.length

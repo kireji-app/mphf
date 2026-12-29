@@ -1,0 +1,3 @@
+Ecosystem Facets are subcontrollers which undergo a special installation step, depending on the deployment environment.
+
+A facet can only be installed on a proper subset of the available environments (node main, node module, offline server, and client). The ecosystem only accepts requests and user interaction after all applicable facets have been installed.

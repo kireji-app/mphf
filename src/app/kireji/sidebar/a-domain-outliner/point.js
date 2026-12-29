@@ -1,0 +1,1 @@
+KirejiApp.editor.point(POINTER_EVENT, TARGET_ELEMENT, thisOutliner.folderMask.nodeFromModel(MODEL).subject.id)

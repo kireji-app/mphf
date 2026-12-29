@@ -1,0 +1,3 @@
+This domain defines the structure for a set of independent state variables. Its state space is the cartesian product of each of its subcontroller spaces so its cardinality is the product of its subcontroller cardinalities.
+
+It also permits a small "metaspace" which can be used to control the size of the mix factors at run time (enabling dynamic cardinality). When the metaspace has more than one state, the cardinality of the mix becomes a dependent sum of those products over each point in the metaspace.

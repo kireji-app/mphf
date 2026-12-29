@@ -1,0 +1,1 @@
+return `This is a work-in-progress IDE. Everything is currently read-only. Explore the domains, parts, data model and hash function that power the ${projectName} ecosystem.`
